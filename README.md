@@ -1,0 +1,22 @@
+# Theme Park Visitor Management System
+## Project Information
+
+- Unit: PROG2004 Object Oriented Programming
+- Assessment: Assessment2
+- Language: Java
+- Project: A2-JihanQu
+
+## Prohect Description
+
+This project implements a Java-based theme park attraction and visitor management system using object-oriented programming principles, adavanced collection, file input/output, and concurrency.
+
+## Development Progress
+
+- [x] Project initialization
+- [ ] Part2 - Modelling the park's attractions
+- [ ] Part3 - The waiting line
+- [ ] Part4 - The visit history
+- [ ] Part5 - Operating an attraction
+- [ ] Part6 - Managing the park
+- [ ] Part7 - Backing up and restoring the park
+- [ ] Part8 - Running the park concurrently
