@@ -1,4 +1,7 @@
 package src;
+
+import java.util.LinkedList;
+import java.util.Queue;
 /**
  * Represents an attraction in the theme park.
  * Provides common properties and behaviour for rides and shows.
@@ -10,6 +13,7 @@ public abstract class Attraction {
     private final int capacity;
     private Staff operator;
     private int cycleCount;
+    private final Queue<Visitor> waitingQueue;
 
     /**
      *  Constructs an attracton with validated information.
@@ -37,6 +41,7 @@ public abstract class Attraction {
         this.capacity = capacity;
         this.operator = null;
         this.cycleCount = 0;
+        this.waitingQueue = new LinkedList<>();
     }
 
     public int getId() {
@@ -102,7 +107,101 @@ public abstract class Attraction {
         return operator != null;
     }
 
-        /**
+    /**
+     * Adds a visitor to the end of the waiting line.
+     *
+     * @param visitor visitor joining the queue
+     */
+    public void addVisitor(Visitor visitor) {
+
+        if (visitor == null) {
+            System.out.println(
+                    "Cannot add a null visitor to " + name);
+            return;
+        }
+
+        waitingQueue.offer(visitor);
+
+        System.out.println(
+                visitor.getName()
+                + " joined the waiting line for "
+                + name + ".");
+    }
+
+    /**
+     * Removes and returns the next waiting visitor.
+     *
+     * @return next visitor, or null if the queue is empty
+     */
+    public Visitor removeNextVisitor() {
+
+        Visitor visitor = waitingQueue.poll();
+
+        if (visitor == null) {
+            System.out.println(
+                    "The waiting line for "
+                    + name + " is empty.");
+            return null;
+        }
+
+        System.out.println(
+                visitor.getName()
+                + " removed from the waiting line for "
+                + name + ".");
+
+        return visitor;
+    }
+
+    /**
+     * Returns the number of visitors currently waiting.
+     *
+     * @return waiting visitor count
+     */
+    public int getWaitingCount() {
+        return waitingQueue.size();
+    }
+
+    /**
+     * Checks whether the waiting line is empty.
+     *
+     * @return true if no visitors are waiting
+     */
+    public boolean isQueueEmpty() {
+        return waitingQueue.isEmpty();
+    }
+
+    /**
+     * Displays all waiting visitors in arrival order.
+     */
+    public void displayWaitingQueue() {
+
+        System.out.println(
+                "\nWAITING LINE - " + name);
+
+        System.out.println(
+                "Total waiting visitors: "
+                + getWaitingCount());
+
+        if (waitingQueue.isEmpty()) {
+            System.out.println(
+                    "No visitors are currently waiting.");
+            return;
+        }
+
+        int position = 1;
+
+        for (Visitor visitor : waitingQueue) {
+
+            System.out.println(
+                    position + ". " + visitor);
+
+            position++;
+        }
+    }
+
+    
+
+    /**
      * Defines whether the attraction can run without visitors.
      *
      * @return true if an empty cycle is permitted

@@ -192,6 +192,68 @@ public class AssignmentTwo{
 
 
         //Part3 - The waiting line
+
+        System.out.println(
+                "\nPART 3: THE WAITING LINE");
+        System.out.println(
+                "--------------------");
+
+        // Create an attraction for the queue demonstration.
+        Ride queueRide = new Ride(
+                3101, "Adventure Coaster", 2);
+
+        System.out.println("\nADDING VISITORS");
+
+        // Add visitors in arrival order.
+        queueRide.addVisitor(visitor1);
+        queueRide.addVisitor(visitor2);
+        queueRide.addVisitor(visitor3);
+        queueRide.addVisitor(visitor4);
+        queueRide.addVisitor(visitor5);
+
+        // Display the original waiting line.
+        queueRide.displayWaitingQueue();
+
+        System.out.println(
+                "\nREMOVING THE NEXT VISITOR");
+
+        Visitor nextVisitor =
+                queueRide.removeNextVisitor();
+
+        System.out.println(
+                "Next visitor removed: " + nextVisitor);
+
+        // Display the queue after removing one visitor.
+        queueRide.displayWaitingQueue();
+
+        System.out.println(
+                "\nREMOVING ALL REMAINING VISITORS");
+
+        while (!queueRide.isQueueEmpty()) {
+            queueRide.removeNextVisitor();
+        }
+
+        queueRide.displayWaitingQueue();
+
+        // Demonstrate empty queue handling.
+        System.out.println(
+                "\nEMPTY QUEUE VALIDATION");
+
+        queueRide.removeNextVisitor();
+
+        // Demonstrate invalid visitor handling.
+        System.out.println(
+                "\nINVALID VISITOR VALIDATION");
+
+        queueRide.addVisitor(null);
+
+        System.out.println(
+                "Final waiting count: "
+                + queueRide.getWaitingCount());
+
+        System.out.println(
+                "\nPART 3 COMPLETED SUCCESSFULLY");
+
         //Part4 - The visit history
         //Part5 - Operating an attraction
         //Part6 - Managing the park
