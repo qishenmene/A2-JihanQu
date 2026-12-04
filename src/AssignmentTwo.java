@@ -84,6 +84,113 @@ public class AssignmentTwo{
 
 
         //Part2 - Modelling the park's attractions
+        
+
+        System.out.println(
+                "\nPART 2: MODELLING THE PARK'S ATTRACTIONS");
+        System.out.println(
+                "--------------------");
+
+        // Create rides, shows and toilet facilities.
+        Ride ride1 = new Ride(
+                3001, "Roller Coaster", 3);
+
+        Ride ride2 = new Ride(
+                3002, "Ferris Wheel", 4);
+
+        Show show1 = new Show(
+                3003, "Magic Show", 5);
+
+        Toilet toilet1 = new Toilet(
+                4001, "Central Park Toilet");
+
+        System.out.println("\nPARK FACILITIES");
+
+        System.out.println(ride1);
+        System.out.println(ride2);
+        System.out.println(show1);
+        System.out.println(toilet1);
+
+        // Demonstrate operator assignment.
+        System.out.println("\nOPERATOR ASSIGNMENT");
+
+        ride1.assignOperator(staff1);
+        show1.assignOperator(staff2);
+        ride2.assignOperator(staff3);
+
+        System.out.println(ride1);
+        System.out.println(show1);
+
+        // Demonstrate operator removal.
+        System.out.println("\nOPERATOR REMOVAL");
+
+        ride1.removeOperator();
+
+        System.out.println(
+                "Ride has operator: "
+                + ride1.hasOperator());
+
+        ride1.removeOperator();
+
+        // Reassign the operator for later demonstrations.
+        ride1.assignOperator(staff1);
+
+        // Demonstrate different attraction rules.
+        System.out.println("\nATTRACTION OPERATING RULES");
+
+        Attraction[] attractions = {
+            ride1, ride2, show1
+        };
+
+        for (Attraction attraction : attractions) {
+
+            System.out.println(
+                    attraction.getName()
+                    + " allows empty cycle: "
+                    + attraction.allowsEmptyCycle());
+        }
+
+        // Demonstrate safety inspections.
+        System.out.println("\nSAFETY INSPECTIONS");
+
+        staff3.performInspection(
+                ride1, "Passed - equipment checked");
+
+        staff3.performInspection(
+                toilet1, "Passed - facility checked");
+
+        // Display the recorded inspection outcomes.
+        System.out.println("\nINSPECTION RESULTS");
+
+        System.out.println(
+                ride1.getName() + ": "
+                + ride1.getInspectionResult());
+
+        System.out.println(
+                toilet1.getName() + ": "
+                + toilet1.getInspectionResult());
+
+        System.out.println(ride1);
+        System.out.println(toilet1);
+
+        // Demonstrate invalid facility data handling.
+        System.out.println("\nFACILITY VALIDATION CHECK");
+
+        try {
+
+            new Ride(3004, "Invalid Ride", 0);
+
+        } catch (IllegalArgumentException e) {
+
+            System.out.println(
+                    "Invalid attraction rejected: "
+                    + e.getMessage());
+        }
+
+        System.out.println(
+                "\nPART 2 COMPLETED SUCCESSFULLY");
+
+
         //Part3 - The waiting line
         //Part4 - The visit history
         //Part5 - Operating an attraction

@@ -32,6 +32,52 @@ public class Staff extends Person {
     public String getRole(){
         return role;
     }
+
+    /**
+     * Performs an inspection on any inspectable facility.
+     *
+     * @param facility facility to inspect
+     * @param result inspection outcome
+     */
+    public void performInspection(
+            Inspectable facility, String result) {
+
+        if (facility == null) {
+            System.out.println(
+                "Cannot inspect a null facility.");
+            return;
+        }
+
+        if (result == null || result.trim().isEmpty()) {
+            System.out.println(
+                "Inspection result cannot be empty.");
+            return;
+        }
+
+        if (!facility.isOpen()) {
+            System.out.println(
+                facility.getName()
+                + " is already under inspection.");
+            return;
+        }
+
+        System.out.println(
+                getName() + " is inspecting "
+                + facility.getName() + ".");
+
+        facility.startInspection();
+
+        System.out.println(
+                "Open during inspection: "
+                + facility.isOpen());
+
+        facility.finishInspection(result);
+
+        System.out.println(
+                "Open after inspection: "
+                + facility.isOpen());
+    }
+
     @Override public String toString() {
         return "Staff [" + super.toString() + ", Role: " + role + "]";
     }
