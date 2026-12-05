@@ -33,6 +33,17 @@ public class Ride extends Attraction implements Inspectable {
         return false;
     }
 
+    /**
+     * Checks whrther the ride is available for operation.
+     * A ride cannot operate during an inspection.
+     * 
+     * @return true if the ride is open
+     */
+    @Override
+    public boolean isAvailableForOperation() {
+        return isOpen();
+    }
+
     @Override
     public void startInspection() {
 

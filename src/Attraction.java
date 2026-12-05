@@ -311,6 +311,74 @@ public abstract class Attraction {
      */
     public abstract boolean allowsEmptyCycle();
 
+    /**    (non-Javadoc)
+     * Checks whether the attraction is avaliable
+     * for operation.
+     * 
+     * @return true if the attraction is available
+     */
+    public boolean isAvailableForOperation() {
+        return true;
+    }
+
+    /**    (non-Javadoc)
+     * Runs one operating cycle of the attraction.
+     * Visitors are transferred from the waitting queue
+     * to the visit history according to the capacity.
+     * 
+     * @return number of visitors served in this cycle
+     */
+    public int runCycle() {
+        System.out.println("\nAttempting to run a cycle for " + name + ".");
+
+        //An operator is required for every attraction.
+        if (!hasOperator()) {
+            System.out.println("Cycle refused: No operator assigned.");
+            return 0;
+        }
+
+        //Check whether the attraction is avaliable.
+        if (!isAvailableForOperation()) {
+            System.out.println("Cycle refused: Closed for inspection.");
+            return 0;
+        }
+
+        //Rides cannot operate with an empty queue.
+        if (isQueueEmpty() && !allowsEmptyCycle()) {
+            System.out.println("Cycle refused: No waiting visitors.");
+            return 0;
+        }
+
+        int servedCount = 0;
+
+        //Serve visitors in FIFO order up to capacity.
+        while (servedCount < capacity && !isQueueEmpty()) {
+            Visitor visitor = removeNextVisitor();
+            recordVisit(visitor);
+            servedCount++;
+            System.out.println(visitor.getName() + " served by " + name + ".");
+
+        }
+
+        //An empty show still counts as a cycle.
+        cycleCount++;
+        System.out.println(name + " completed cycle " + cycleCount + ".");
+        System.out.println("Visitors served this cycle: " + servedCount);
+        System.out.println("Remaining waiting visitors: " + getWaitingCount());
+        return servedCount;
+    }
+
+    /**
+     * Displays the current operating statistics
+     * of the attraction.
+     */
+    public void displayOperatingStatus() {
+        System.out.println("\nOPERATING STATUS - " + name);
+        System.out.println("Completed cycles: " + cycleCount);
+        System.out.println("Waiting visitors: " + getWaitingCount());
+        getVisitCount();
+    }
+
     @Override
     public String toString() {
 

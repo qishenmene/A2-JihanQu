@@ -16,7 +16,7 @@ This project implements a Java-based theme park attraction and visitor managemen
 - [x] Part1 - Modelling the park's people
 - [x] Part2 - Modelling the park's attractions
 - [x] Part3 - The waiting line
-- [ ] Part4 - The visit history
+- [x] Part4 - The visit history
 - [ ] Part5 - Operating an attraction
 - [ ] Part6 - Managing the park
 - [ ] Part7 - Backing up and restoring the park
