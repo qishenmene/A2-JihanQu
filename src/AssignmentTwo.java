@@ -316,6 +316,118 @@ public class AssignmentTwo{
 
         //Part5 - Operating an attraction
         //Part6 - Managing the park
+
+        System.out.println(
+                "\nPART 6: MANAGING THE PARK");
+
+        System.out.println(
+                "--------------------");
+
+        // Create a park for this demonstration.
+        Park park = new Park("Wonderland Theme Park");
+
+        // Create independent attractions.
+        Ride parkRide1 = new Ride(
+                3401, "Sky Coaster", 3);
+
+        Ride parkRide2 = new Ride(
+                3402, "Giant Wheel", 2);
+
+        Show parkShow = new Show(
+                3403, "Dream Show", 4);
+
+        System.out.println(
+                "\nREGISTERING ATTRACTIONS");
+
+        park.registerAttraction(parkRide1);
+        park.registerAttraction(parkRide2);
+        park.registerAttraction(parkShow);
+
+        park.displayAttractions();
+
+
+
+        //Demonstrate duplicate ID validation.
+        System.out.println("\nDUPLICATE ATTRACTION ID TEST");
+
+        Ride duplicateRide = new Ride(3401, "Duplicate Ride", 2);
+        park.registerAttraction(duplicateRide);
+        System.out.println("Registered attraction count: " + park.getAttractionCount());
+
+        //Demonstrate direct attraction lookup.
+
+        System.out.println(
+                "\nATTRACTION LOOKUP TEST");
+
+        Attraction foundAttraction =
+                park.findAttraction(3402);
+
+        if (foundAttraction != null) {
+            System.out.println(foundAttraction);
+        }
+
+        park.findAttraction(9999);
+
+
+        //Assign operators.
+        parkRide1.assignOperator(staff1);
+        parkRide2.assignOperator(staff3);
+        parkShow.assignOperator(staff2);
+
+        System.out.println("\nOPERATING PARK ATTRACTIONS");
+
+        //Sky Coaster serves four visits,
+        //including a repeat visitor.
+        parkRide1.addVisitor(visitor1);
+        parkRide1.addVisitor(visitor2);
+        parkRide1.addVisitor(visitor3);
+        
+        parkRide1.runCycle();
+        
+        parkRide1.addVisitor(visitor1);
+        
+        parkRide1.runCycle();
+
+
+        //Giant Wheel serves two visitors.
+        //Use a different object with the same visitor ID.
+        Visitor repeatParkVisitor = new Visitor(2001, "Oliver Smith", 24, "VIP");
+
+        parkRide2.addVisitor(repeatParkVisitor);
+        parkRide2.addVisitor(visitor4);
+
+        parkRide2.runCycle();
+
+        //Dream Show serves two visitors.
+        parkShow.addVisitor(visitor2);
+        parkShow.addVisitor(visitor5);
+
+        parkShow.runCycle();
+
+        //Display individual attraction histories.
+        System.out.println("\nATTRACTION VISIT HISTORIES");
+
+        parkRide1.displayVisitHistory();
+        parkRide2.displayVisitHistory();
+        parkShow.displayVisitHistory();
+
+        //Display park-wide statistics.
+        park.displayParkReport();
+
+        park.displayUniqueVisitors();
+
+        // Demonstrate null registration handling.
+        System.out.println("\nINVALID REGISTRATION TEST");
+        park.registerAttraction(null);
+
+        // Demonstrate empty park statistics.
+         System.out.println("\nEMPTY PARK TEST");
+         Park emptyPark = new Park("Empty Park");
+         emptyPark.displayParkReport();
+         System.out.println("\nPART 6 COMPLETED SUCCESSFULLY");
+
+
+
         //Part7 - Backing up and restoring the park
         //Part8 - Running the park concurrently
 

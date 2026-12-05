@@ -249,6 +249,14 @@ public abstract class Attraction {
 
         return count;
     }
+    /**
+    * Returns a copy of the attraction's visit history.
+    *
+    * @return copy of recorded visitor history
+    */
+   public ArrayList<Visitor> getVisitHistory() {
+    return new ArrayList<>(visitHistory);
+}
 
 
     /**
