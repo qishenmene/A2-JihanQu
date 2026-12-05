@@ -255,6 +255,65 @@ public class AssignmentTwo{
                 "\nPART 3 COMPLETED SUCCESSFULLY");
 
         //Part4 - The visit history
+        System.out.println("\nPART 4: THE VISIT HISTORY");
+        System.out.println("--------------------");
+
+        //Creat an independent attraction for Part 4.
+        Ride historyRide = new Ride(3201, "Thunder Coaster", 3);
+        System.out.println("\nRECORDING VISITORS");
+
+        //Record visitors in a non-sorted order.
+        historyRide.recordVisit(visitor3);
+        historyRide.recordVisit(visitor5);
+        historyRide.recordVisit(visitor1);
+        historyRide.recordVisit(visitor2);
+        historyRide.recordVisit(visitor4);
+
+        //Record a repeat visit.
+        historyRide.recordVisit(visitor1);
+
+        //Display the oeiginal visit history.
+        historyRide.displayVisitHistory();
+
+        System.out.println("\nVISITOR HISTORY SEARCH");
+
+        //Search for an existing visitor.
+        historyRide.hasVisited(visitor1);
+
+        //Search using another object visitor.
+        historyRide.hasVisited(visitor1);
+
+        //Search using another object with the same ID.
+        Visitor existingVisitor = new Visitor(2001, "Oliver smith", 24, "VIP");
+        historyRide.hasVisited(existingVisitor);
+
+        //Search for a visitor not in the history.
+        Visitor newVisitor = new Visitor(2009, "Daniel Taylor", 30);
+        historyRide.hasVisited(newVisitor);
+        System.out.println("\nVISIT COUNT");
+        historyRide.getVisitCount();
+
+        //Display history using natural age ordering.
+        historyRide.displayHistoryByAge();
+
+        //Display history a custom comparator.
+        historyRide.displayHistoryByNameAndTicket();
+
+        //Confirm that sorting did not change the original.
+        System.out.println("\nVERIFY ORIGINAL HISTORY ORDER");
+        historyRide.displayVisitHistory();
+
+        //Demonstrate invalid history record handling.
+        System.out.println("\nINVALID HISTORY RECORD VALIDATION");
+        historyRide.recordVisit(null);
+        historyRide.getVisitCount();
+
+        //Demonstrate an empty visit history.
+        System.out.println("\nEMPTY HISTORY VALIDATION");
+        Show emptyHistoryShow = new Show(3202, "Music Performance", 5);
+        emptyHistoryShow.displayVisitHistory();
+        System.out.println("\nPART 4 COMPLETED SUCCESSFULLY");
+
         //Part5 - Operating an attraction
         //Part6 - Managing the park
         //Part7 - Backing up and restoring the park
@@ -265,3 +324,4 @@ public class AssignmentTwo{
         System.out.println("====================");
     }
 }
+

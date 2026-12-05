@@ -1,5 +1,8 @@
 package src;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Queue;
 /**
@@ -14,6 +17,7 @@ public abstract class Attraction {
     private Staff operator;
     private int cycleCount;
     private final Queue<Visitor> waitingQueue;
+    private final ArrayList<Visitor> visitHistory;
 
     /**
      *  Constructs an attracton with validated information.
@@ -42,6 +46,7 @@ public abstract class Attraction {
         this.operator = null;
         this.cycleCount = 0;
         this.waitingQueue = new LinkedList<>();
+        this.visitHistory = new ArrayList<>();
     }
 
     public int getId() {
@@ -199,7 +204,105 @@ public abstract class Attraction {
         }
     }
 
-    
+    /**
+     * Records a visitor who has been served.
+     * Repeat visitors are allowed in the history.
+     * 
+     * @param visitor visitor who has been served
+     */
+    public void recordVisit(Visitor visitor) {
+        if (visitor == null) {
+            System.out.println("Cannot record a null visitor for " + name + ".");
+            return;
+        }
+
+        visitHistory.add(visitor);
+        System.out.println(visitor.getName() + " recorded in the visit history for " + name + ".");
+    }
+
+    /**
+     * Checks whether a visitor appears in the history.
+     * 
+     * @param visitor visitor to search for
+     * @param true if the visitor appears in the history
+     */
+    public boolean hasVisited(Visitor visitor) {
+        boolean found = visitHistory.contains(visitor);
+
+        System.out.println("Visitor history search for " + name + ": " + visitor + " - Found: " + found);
+        return found;
+    }
+
+
+    /**
+     * Returns the total number of recorded visits.
+     *
+     * @return total visits, including repeat visits
+     */
+    public int getVisitCount() {
+
+        int count = visitHistory.size();
+
+        System.out.println(
+                "Total recorded visits for "
+                + name + ": " + count);
+
+        return count;
+    }
+
+
+    /**
+     * Display the visit history in its original order.
+     */
+    public void displayVisitHistory() {
+        System.out.println("\nVISIT HISTORY - " + name);
+        printHistory(visitHistory);
+    }
+
+    /**
+     * Displays the visit history ordered by visitor age.
+     */
+    public void displayHistoryByAge() {
+        ArrayList<Visitor> sortedHistory = new ArrayList<>(visitHistory);
+        Collections.sort(sortedHistory);
+        System.out.println("\nVISIT HISTORY SORTED BY AGE - " + name);
+        printHistory(sortedHistory);
+    }
+
+    /**
+     * Display the visit history ordered by visitor
+     * name and ticket type
+     */
+    public void displayHistoryByNameAndTicket() {
+        ArrayList<Visitor> sortedHistory = new ArrayList<>(visitHistory);
+        Collections.sort(sortedHistory, new VisitorComparator());
+        System.out.println("\nVISIT HISTORY SORTED BY NAME AND TICKET - " + name);
+        printHistory(sortedHistory);
+    }
+
+    /**
+     * Prints a collection of visitor records.
+     * 
+     * @param history visitor records to display
+     */
+    private void printHistory(ArrayList<Visitor> history) {
+        System.out.println("Total recorded visits: " + history.size());
+
+        if (history.isEmpty()) {
+            System.out.println("No visits have been recorded.");
+            return;
+        }
+
+        Iterator<Visitor> iterator = history.listIterator();
+
+        int position = 1;
+
+        while (iterator.hasNext()) {
+            Visitor visitor = iterator.next();
+            System.out.println(position + ". " + visitor);
+            position++;
+        }
+    }
 
     /**
      * Defines whether the attraction can run without visitors.
